@@ -5,6 +5,7 @@ import ganymedes01.etfuturum.api.BeePlantRegistry;
 import ganymedes01.etfuturum.blocks.BlockBeeHive;
 import ganymedes01.etfuturum.blocks.BlockMagma;
 import ganymedes01.etfuturum.client.particle.CustomParticles;
+import ganymedes01.etfuturum.compat.CubicHeightBounds;
 import ganymedes01.etfuturum.core.utils.EntityVectorUtils;
 import ganymedes01.etfuturum.core.utils.Utils;
 import ganymedes01.etfuturum.core.utils.helpers.BlockPos;
@@ -311,8 +312,9 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 				this.motionY = 0.2D;
 			}
 
-			if (this.worldObj.isRemote && (!this.worldObj.blockExists((int) this.posX, 0, (int) this.posZ) || !this.worldObj.getChunkFromBlockCoords((int) this.posX, (int) this.posZ).isChunkLoaded)) {
-				if (this.posY > 0.0D) {
+			if (this.worldObj.isRemote && !isMovementBlockLoaded()) {
+				// Match CC's EntityLivingBase fallback without a hard Y0 floor.
+				if (CubicHeightBounds.isCubicWorld(this.worldObj) || this.posY > 0.0D) {
 					this.motionY = -0.1D;
 				} else {
 					this.motionY = 0.0D;
@@ -337,6 +339,13 @@ public class EntityBee extends EntityAnimal implements INoGravityEntity {
 
 		this.limbSwingAmount += (f6 - this.limbSwingAmount) * 0.4F;
 		this.limbSwing += this.limbSwingAmount;
+	}
+
+	private boolean isMovementBlockLoaded() {
+		if (CubicHeightBounds.isCubicWorld(this.worldObj)) {
+			return CubicHeightBounds.isLoaded(this.worldObj, MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ));
+		}
+		return this.worldObj.blockExists((int) this.posX, 0, (int) this.posZ) && this.worldObj.getChunkFromBlockCoords((int) this.posX, (int) this.posZ).isChunkLoaded;
 	}
 
 	@Override
