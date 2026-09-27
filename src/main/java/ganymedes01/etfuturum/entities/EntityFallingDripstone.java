@@ -2,6 +2,7 @@ package ganymedes01.etfuturum.entities;
 
 import ganymedes01.etfuturum.ModBlocks;
 import ganymedes01.etfuturum.blocks.BlockPointedDripstone;
+import ganymedes01.etfuturum.compat.CubicHeightBounds;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityFallingBlock;
@@ -76,7 +77,7 @@ public class EntityFallingDripstone extends EntityFallingBlock {
 				if (this.field_145813_c) { // shouldDropItem
 					this.entityDropItem(new ItemStack(block, 1, block.damageDropped(this.field_145814_a/*metadata*/)), 0.0F);
 				}
-			} else if (this.field_145812_b/*fallTime*/ > 100 && !this.worldObj.isRemote && (j < 1 || j > 256) || this.field_145812_b/*fallTime*/ > 600) {
+			} else if (this.field_145812_b/*fallTime*/ > 100 && !CubicHeightBounds.contains(worldObj, j, j, j >= 1 && j <= 256) || this.field_145812_b/*fallTime*/ > 600) {
 				if (this.field_145813_c) { // shouldDropItem
 					this.entityDropItem(new ItemStack(block, 1, block.damageDropped(this.field_145814_a/*metadata*/)), 0.0F);
 				}

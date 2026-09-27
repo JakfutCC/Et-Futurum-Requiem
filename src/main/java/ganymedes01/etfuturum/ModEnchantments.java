@@ -18,6 +18,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.player.PlayerPickupXpEvent;
 
 import java.util.ArrayList;
@@ -54,9 +55,9 @@ public class ModEnchantments {
 		if ((level = EnchantmentHelper.getEnchantmentLevel(frostWalker.effectId, boots)) > 0 && entity.onGround) {
 			double[] prevCoords = prevMoveCache.get(entity);
 			if (prevCoords == null || (Math.abs(prevCoords[0] - entity.posX) > 0.003D && Math.abs(prevCoords[1] - entity.posZ) > 0.003D)) {
-				int x = (int) entity.posX;
-				int y = (int) entity.posY;
-				int z = (int) entity.posZ;
+				int x = MathHelper.floor_double(entity.posX);
+				int y = MathHelper.floor_double(entity.posY);
+				int z = MathHelper.floor_double(entity.posZ);
 
 				int radius = Math.min(16, 2 + level);
 

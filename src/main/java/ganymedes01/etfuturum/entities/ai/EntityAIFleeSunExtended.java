@@ -30,7 +30,7 @@ public class EntityAIFleeSunExtended extends EntityAIBase {
             return false;
         } else if (!this.theCreature.isBurning()) {
             return false;
-        } else if (!this.theWorld.canBlockSeeTheSky(MathHelper.floor_double(this.theCreature.posX), (int)this.theCreature.boundingBox.minY, MathHelper.floor_double(this.theCreature.posZ))) {
+        } else if (!this.theWorld.canBlockSeeTheSky(MathHelper.floor_double(this.theCreature.posX), MathHelper.floor_double(this.theCreature.boundingBox.minY), MathHelper.floor_double(this.theCreature.posZ))) {
             return false;
         } else {
             return this.targetShadedPos();

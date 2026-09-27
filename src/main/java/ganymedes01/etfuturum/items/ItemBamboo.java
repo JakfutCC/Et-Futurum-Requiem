@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.items;
 
 import ganymedes01.etfuturum.ModBlocks;
+import ganymedes01.etfuturum.compat.CubicHeightBounds;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -21,10 +22,12 @@ public class ItemBamboo extends BaseItem {
 			side = 1;
 		} else if (block != Blocks.vine && block != Blocks.tallgrass && block != Blocks.deadbush && !block.isReplaceable(world, x, y, z)) {
 			if (side == 0) {
+				if (y == Integer.MIN_VALUE) return false;
 				--y;
 			}
 
 			if (side == 1) {
+				if (y == Integer.MAX_VALUE) return false;
 				++y;
 			}
 
@@ -45,14 +48,15 @@ public class ItemBamboo extends BaseItem {
 			}
 		}
 
+		if (!CubicHeightBounds.contains(world, (long) y - 1, (long) y + 1, y != world.getHeight() - 1))
+			return false;
+
 		Block getBlock = world.getBlock(x, y - 1, z);
 		Block bamboo = getBlock == ModBlocks.BAMBOO.get() || getBlock == ModBlocks.BAMBOO_SAPLING.get() ? ModBlocks.BAMBOO.get() : ModBlocks.BAMBOO_SAPLING.get();
 
 		if (stack.stackSize == 0) {
 			return false;
 		} else if (!player.canPlayerEdit(x, y, z, side, stack)) {
-			return false;
-		} else if (y == world.getHeight() - 1) {
 			return false;
 		} else if (world.canPlaceEntityOnSide(bamboo, x, y, z, false, side, player, stack)) {
 			int i1 = this.getMetadata(stack.getItemDamage());

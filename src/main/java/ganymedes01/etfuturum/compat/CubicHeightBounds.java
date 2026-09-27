@@ -1,0 +1,29 @@
+package ganymedes01.etfuturum.compat;
+
+import com.cardinalstar.cubicchunks.world.ICubicWorld;
+import com.cardinalstar.cubicchunks.world.cube.ICubeProvider;
+import cpw.mods.fml.common.Loader;
+import net.minecraft.world.World;
+
+public final class CubicHeightBounds {
+
+	private CubicHeightBounds() {}
+
+	public static boolean contains(World world, long minY, long maxY, boolean vanillaResult) {
+		if (minY < Integer.MIN_VALUE || maxY > Integer.MAX_VALUE || minY > maxY)
+			return false;
+		if (Loader.isModLoaded("cubicchunks"))
+			return CubicBounds.contains(world, (int) minY, (int) maxY, vanillaResult);
+		return vanillaResult;
+	}
+
+	private static final class CubicBounds {
+		private static boolean contains(World world, int minY, int maxY, boolean vanillaResult) {
+			if (world.getChunkProvider() instanceof ICubeProvider) {
+				ICubicWorld cubic = (ICubicWorld) world;
+				return minY >= cubic.getMinHeight() && maxY < cubic.getMaxHeight();
+			}
+			return vanillaResult;
+		}
+	}
+}
